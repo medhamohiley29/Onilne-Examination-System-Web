@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copied to Tomcat's conf/Catalina/localhost by run.bat, with @WEB@ replaced by the WebContent path.
+     The file name sets the address: /oes.
+     reloadable: Tomcat restarts the app when Eclipse recompiles a class.
+     Manager pathname="": sessions are not written to disk when Tomcat stops. -->
+<Context docBase="@WEB@" reloadable="true">
+    <CookieProcessor sameSiteCookies="lax"/>
+    <Manager pathname=""/>
+</Context>

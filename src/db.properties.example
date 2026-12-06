@@ -1,0 +1,6 @@
+# Database settings for OES (read by oes.db.DBConnection).
+# Change db.user / db.password to match YOUR MySQL installation.
+# Do not commit a real password to GitHub - add this file to .gitignore.
+db.url=jdbc:mysql://localhost:3306/oes_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=root
+db.password=YOUR_MYSQL_PASSWORD

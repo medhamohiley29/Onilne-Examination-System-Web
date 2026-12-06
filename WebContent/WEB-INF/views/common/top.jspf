@@ -1,0 +1,91 @@
+<c:set var="me" value="${sessionScope.user}"/>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${pageTitle}"/> - Online Examination System</title>
+    <link rel="stylesheet" href="${ctx}/assets/css/app.css">
+    <script src="${ctx}/assets/js/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+    <span class="topbar-title">
+        <c:choose>
+            <c:when test="${me.role == 'STUDENT'}">Student Assessment Portal</c:when>
+            <c:when test="${me.role == 'FACULTY'}">Faculty Portal</c:when>
+            <c:otherwise>Administration Portal</c:otherwise>
+        </c:choose>
+    </span>
+    <div class="topbar-right">
+        <a class="bell" href="${ctx}${bellLink}" title="<c:out value='${bellText}'/>" aria-label="Notifications: <c:out value='${bellText}'/>">
+            <ui:icon name="bell"/>
+            <c:if test="${bellCount > 0}"><span class="bell-dot"></span></c:if>
+        </a>
+        <details class="usermenu">
+            <summary>
+                <img class="avatar-small" src="${ctx}/photo" alt="">
+                <span class="usermenu-text">
+                    <strong><c:out value="${me.fullName}"/></strong>
+                    <small>(<c:out value="${me.role}"/>)</small>
+                </span>
+                <ui:icon name="chevronDown"/>
+            </summary>
+            <div class="usermenu-panel">
+                <a href="${ctx}/profile"><ui:icon name="user"/> My Profile</a>
+                <a href="${ctx}/settings"><ui:icon name="gear"/> Settings</a>
+                <form method="post" action="${ctx}/logout">
+                    <input type="hidden" name="_csrf" value="${csrf}">
+                    <button type="submit"><ui:icon name="logout"/> Logout</button>
+                </form>
+            </div>
+        </details>
+    </div>
+</header>
+<div class="shell">
+    <nav class="sidebar" aria-label="Main">
+        <div class="brand"><ui:icon name="cap"/> OES Portal</div>
+        <div class="nav-items">
+            <c:choose>
+                <c:when test="${me.role == 'STUDENT'}">
+                    <a class="${activeNav == 'dashboard' ? 'active' : ''}" href="${ctx}/student/dashboard"><ui:icon name="grid"/> Dashboard</a>
+                    <a class="${activeNav == 'profile' ? 'active' : ''}" href="${ctx}/profile"><ui:icon name="user"/> My Profile</a>
+                    <a class="${activeNav == 'exams' ? 'active' : ''}" href="${ctx}/student/exams"><ui:icon name="doc"/> Exams</a>
+                    <a class="${activeNav == 'results' ? 'active' : ''}" href="${ctx}/student/results"><ui:icon name="chart"/> Results</a>
+                </c:when>
+                <c:when test="${me.role == 'FACULTY'}">
+                    <a class="${activeNav == 'dashboard' ? 'active' : ''}" href="${ctx}/faculty/dashboard"><ui:icon name="grid"/> Dashboard</a>
+                    <a class="${activeNav == 'profile' ? 'active' : ''}" href="${ctx}/profile"><ui:icon name="user"/> My Profile</a>
+                    <a class="${activeNav == 'courses' ? 'active' : ''}" href="${ctx}/faculty/courses"><ui:icon name="book"/> Course Management</a>
+                    <a class="${activeNav == 'exams' ? 'active' : ''}" href="${ctx}/faculty/exams"><ui:icon name="doc"/> Exam Management</a>
+                    <a class="${activeNav == 'questions' ? 'active' : ''}" href="${ctx}/faculty/questions"><ui:icon name="help"/> Question Bank</a>
+                    <a class="${activeNav == 'reports' ? 'active' : ''}" href="${ctx}/reports"><ui:icon name="chart"/> Reports</a>
+                </c:when>
+                <c:otherwise>
+                    <a class="${activeNav == 'dashboard' ? 'active' : ''}" href="${ctx}/admin/dashboard"><ui:icon name="grid"/> Dashboard</a>
+                    <a class="${activeNav == 'faculty' ? 'active' : ''}" href="${ctx}/admin/faculty"><ui:icon name="users"/> Faculty Accounts</a>
+                    <a class="${activeNav == 'students' ? 'active' : ''}" href="${ctx}/admin/students"><ui:icon name="user"/> Students</a>
+                    <a class="${activeNav == 'classes' ? 'active' : ''}" href="${ctx}/admin/classes"><ui:icon name="book"/> Classes &amp; Courses</a>
+                    <a class="${activeNav == 'exams' ? 'active' : ''}" href="${ctx}/admin/exams"><ui:icon name="doc"/> All Exams</a>
+                    <a class="${activeNav == 'reports' ? 'active' : ''}" href="${ctx}/reports"><ui:icon name="chart"/> Reports</a>
+                </c:otherwise>
+            </c:choose>
+            <a class="${activeNav == 'settings' ? 'active' : ''}" href="${ctx}/settings"><ui:icon name="gear"/> Settings</a>
+        </div>
+        <form class="nav-logout" method="post" action="${ctx}/logout">
+            <input type="hidden" name="_csrf" value="${csrf}">
+            <button type="submit"><ui:icon name="logout"/> Logout</button>
+        </form>
+    </nav>
+    <main class="page">
+        <c:if test="${applicationScope.demoMode}">
+            <div class="flash flash-warn">Demo mode: the database is unavailable, so nothing will be saved.</div>
+        </c:if>
+        <c:if test="${not empty sessionScope.activeExam}">
+            <div class="flash flash-warn flash-row">
+                <span>You have an exam in progress: <strong><c:out value="${sessionScope.activeExam.title}"/></strong></span>
+                <a class="btn btn-small" href="${ctx}/student/exam">Resume exam</a>
+            </div>
+        </c:if>
+        <c:if test="${not empty flashSuccess}"><div class="flash flash-ok" role="status"><c:out value="${flashSuccess}"/></div></c:if>
+        <c:if test="${not empty flashError}"><div class="flash flash-err" role="alert"><c:out value="${flashError}"/></div></c:if>

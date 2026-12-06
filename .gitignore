@@ -1,0 +1,6 @@
+# Holds your real database password
+src/db.properties
+WebContent/WEB-INF/classes/
+# Personal notes, kept on this computer only
+FULL_CHAT.md
+VIVA_NOTES.md
