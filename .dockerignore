@@ -1,0 +1,7 @@
+# Never put the local password or build output into the container
+src/db.properties
+WebContent/WEB-INF/classes/
+FULL_CHAT.md
+VIVA_NOTES.md
+.git
+firebase/

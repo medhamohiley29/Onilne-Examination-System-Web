@@ -36,6 +36,9 @@
     <session-config>
         <session-timeout>30</session-timeout>
         <cookie-config>
+            <!-- Firebase Hosting forwards only a cookie named __session to the app,
+                 so the login session must use that name instead of JSESSIONID. -->
+            <name>__session</name>
             <http-only>true</http-only>
         </cookie-config>
         <tracking-mode>COOKIE</tracking-mode>

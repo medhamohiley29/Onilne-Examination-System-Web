@@ -74,8 +74,15 @@ public final class DBConnection {
         return config;
     }
 
+    /**
+     * A -Does.db.* system property wins; otherwise an OES_DB_URL / OES_DB_USER / OES_DB_PASSWORD
+     * environment variable (how Cloud Run passes settings, so no password is stored in the code).
+     */
     private static void override(Properties p, String key, String systemProperty) {
         String value = System.getProperty(systemProperty);
+        if (value == null) {
+            value = System.getenv(systemProperty.toUpperCase().replace('.', '_'));
+        }
         if (value != null) {
             p.setProperty(key, value);
         }

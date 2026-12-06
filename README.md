@@ -114,3 +114,19 @@ Every row is checked before anything is saved; if any row has a problem nothing 
 **Database:** new tables `classes` and `course_assignments`, and `students.class_id`. `SchemaUpgrade` adds them to an existing
 `oes_db` with demo data (CSE-A, CSE-B, IT-A; the demo faculty teaches 3 courses; the demo student is in CSE-A).
 Reports use SQL aggregates: `COUNT`, `AVG`, `MAX`, `MIN`, `SUM(CASE ...)` with `GROUP BY` (`JdbcReportDAO`).
+
+## Online version (Firebase + Cloud Run)
+
+| Piece | Service | File |
+|---|---|---|
+| The address (`<project>.web.app`) | Firebase Hosting forwards every request to Cloud Run | `firebase/firebase.json` |
+| The app (Tomcat + servlets) | Google Cloud Run, built from this repository's `Dockerfile` | `Dockerfile` |
+| The database | Aiven free MySQL | `db/schema.sql` (run once) |
+
+Cloud Run gets the database settings from environment variables, so no password is in the code:
+`OES_DB_URL` (e.g. `jdbc:mysql://HOST:PORT/oes_db?sslMode=REQUIRED&serverTimezone=UTC`), `OES_DB_USER`, `OES_DB_PASSWORD`.
+
+- Firebase Hosting passes only a cookie named `__session` to the app, so the session cookie uses that name (`web.xml`).
+  The "Remember me" cookies are dropped by Firebase, so that box has no effect on the online version.
+- Sessions live in Tomcat's memory: set Cloud Run to **max 1 instance** with **session affinity** on.
+- Deploy the address: in `firebase/`, run `npx firebase-tools deploy --only hosting --project <project-id>`.

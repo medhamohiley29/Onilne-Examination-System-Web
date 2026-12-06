@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Used when the app runs in the Docker container (Cloud Run). Locally, run.bat uses deploy/oes.xml. -->
+<Context>
+    <CookieProcessor sameSiteCookies="lax"/>
+    <Manager pathname=""/>
+</Context>
